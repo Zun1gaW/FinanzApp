@@ -273,15 +273,18 @@ target/
 
 ## Landing Page
 
-*(Agregar captura próximamente)*
+<img width="1244" height="860" alt="image" src="https://github.com/user-attachments/assets/ae17f9cb-89f0-4f7b-9d4d-8d273202888e" />
+
 
 ## Dashboard
 
-*(Agregar captura próximamente)*
+<img width="1508" height="900" alt="image" src="https://github.com/user-attachments/assets/db033c0c-6123-406d-8ce4-364d50ef2457" />
+
 
 ## Simuladores
 
-*(Agregar captura próximamente)*
+<img width="1013" height="904" alt="image" src="https://github.com/user-attachments/assets/020b6245-316f-4e72-83b0-6b472c34a033" />
+
 
 ---
 
