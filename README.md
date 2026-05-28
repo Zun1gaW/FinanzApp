@@ -215,7 +215,7 @@ src/
 ## 1. Clonar repositorio
 
 ```bash
-git clone https://github.com/tuusuario/finanzapp.git
+git clone https://github.com/Zun1gaW/FinanzApp.git
 ```
 
 ---
