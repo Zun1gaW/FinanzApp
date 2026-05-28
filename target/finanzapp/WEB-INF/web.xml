@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <!-- ═══════════════════════════════════════════════════
+    Encoding UTF-8 para todos los requests
+    ═══════════════════════════════════════════════════ -->
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>com.finanzapp.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <!-- ═══════════════════════════════════════════════════
+    Filtro de autenticación — protege rutas privadas
+    ═══════════════════════════════════════════════════ -->
+    <filter>
+        <filter-name>authFilter</filter-name>
+        <filter-class>com.finanzapp.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/dashboard/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/simuladores/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/onboarding/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/perfil/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/retos/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/blog/*</url-pattern>
+    </filter-mapping>
+    <!-- ═══════════════════════════════════════════════════
+    Listener de arranque — inicializa BD
+    ═══════════════════════════════════════════════════ -->
+    <listener>
+        <listener-class>com.finanzapp.util.AppStartupListener</listener-class>
+    </listener>
+</web-app>

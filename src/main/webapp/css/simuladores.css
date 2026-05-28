@@ -1,0 +1,744 @@
+:root {
+    --bg: #0A0F1C;
+    --card: #0F1623;
+    --surface: #131C2B;
+    --secondary: #1E2839;
+    --border: #1E2839;
+
+    --primary: #36D399;
+    --primary-2: #28BFA8;
+
+    --gold: #F5C636;
+    --red: #DC2626;
+
+    --fg: #EAF0F6;
+    --muted-fg: #7A8BA3;
+
+    --grad: linear-gradient(135deg, #36D399, #28BFA8);
+    --gold-grad: linear-gradient(135deg, #F5C636, #E89A1A);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+/* ───────────────── NAVBAR ───────────────── */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(10, 15, 28, .92);
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar .inner {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+}
+
+.sidebar-logo-icon {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+    background: var(--grad);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.sidebar-logo-icon svg {
+    color: #0A0F1C;
+}
+
+.sidebar-logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--fg);
+}
+
+/* LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted-fg);
+
+    font-size: .9rem;
+    font-weight: 500;
+
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--fg);
+}
+
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* ───────────────── PAGE ───────────────── */
+
+.page {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    padding: 3rem 1.5rem 4rem;
+}
+
+/* ───────────────── HERO ───────────────── */
+
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(54, 211, 153, .08);
+    border: 1px solid rgba(54, 211, 153, .18);
+
+    color: var(--primary);
+
+    font-size: .78rem;
+    font-weight: 700;
+
+    margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.05;
+
+    margin-bottom: 1rem;
+}
+
+.hero h1 span {
+    background: var(--grad);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 0 auto;
+
+    color: var(--muted-fg);
+
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* ───────────────── GRID ───────────────── */
+
+.sim-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 1.5rem;
+}
+
+/* ───────────────── PANEL ───────────────── */
+
+.sim-panel {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    padding: 1.5rem;
+
+    height: fit-content;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    margin-bottom: 1.75rem;
+}
+
+/* FIELDS */
+
+.field {
+    margin-bottom: 1.75rem;
+}
+
+.field label {
+    display: block;
+
+    margin-bottom: .8rem;
+
+    font-size: .82rem;
+    color: var(--muted-fg);
+
+    font-weight: 600;
+}
+
+.field input[type="number"] {
+    width: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: .9rem 1rem;
+
+    color: var(--fg);
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    outline: none;
+
+    transition: border-color .2s;
+}
+
+.field input[type="number"]:focus {
+    border-color: var(--primary);
+}
+
+.field input[type="range"] {
+    width: 100%;
+    margin-top: .9rem;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+/* CUOTA */
+
+.cuota-box {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--border);
+}
+
+.cuota-box p {
+    color: var(--muted-fg);
+    font-size: .82rem;
+
+    margin-bottom: .35rem;
+}
+
+.cuota-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+
+    color: var(--primary);
+}
+
+/* ───────────────── CONTENT ───────────────── */
+
+.sim-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* METRICS */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.metric-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 1.2rem;
+}
+
+.metric-card span {
+    display: block;
+
+    color: var(--muted-fg);
+    font-size: .78rem;
+
+    margin-bottom: .45rem;
+}
+
+.metric-card strong {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 1.4rem;
+    font-weight: 800;
+
+    color: var(--fg);
+}
+
+.metric-card strong.danger {
+    color: var(--red);
+}
+
+.metric-card strong.gold {
+    color: var(--gold);
+}
+
+/* ───────────────── CHART ───────────────── */
+
+.chart-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    padding: 1.5rem;
+}
+
+.chart-header {
+    margin-bottom: 1.5rem;
+}
+
+.chart-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: .35rem;
+}
+
+.chart-header p {
+    color: var(--muted-fg);
+    font-size: .85rem;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 360px !important;
+}
+
+/* ───────────────── IMPACT ───────────────── */
+
+.impact-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 1.4rem 1.5rem;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(54, 211, 153, .25);
+    background: rgba(54, 211, 153, .06);
+}
+
+.impact-card.negative {
+    border-color: rgba(220, 38, 38, .25);
+    background: rgba(220, 38, 38, .06);
+}
+
+.impact-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.impact-icon {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    background: rgba(54, 211, 153, .12);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.3rem;
+}
+
+.impact-card.negative .impact-icon {
+    background: rgba(220, 38, 38, .12);
+}
+
+.impact-left p {
+    font-size: .75rem;
+    color: var(--muted-fg);
+
+    margin-bottom: .2rem;
+}
+
+.impact-left h4 {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 1.4rem;
+    font-weight: 800;
+
+    color: var(--primary);
+}
+
+.impact-card.negative h4 {
+    color: var(--red);
+}
+
+.impact-card span {
+    max-width: 260px;
+
+    color: var(--muted-fg);
+
+    font-size: .8rem;
+    line-height: 1.6;
+
+    text-align: right;
+}
+
+/* ───────────────── RESPONSIVE ───────────────── */
+
+@media (max-width: 1024px) {
+
+    .sim-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .impact-card span {
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .page {
+        padding-inline: 1rem;
+    }
+}
+
+/* ───────────────── TABS ───────────────── */
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: .5rem;
+
+    background: var(--secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: .45rem;
+
+    margin-bottom: 2rem;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: .9rem 1rem;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    color: var(--muted-fg);
+
+    font-size: .9rem;
+    font-weight: 700;
+
+    transition: .2s;
+}
+
+.tab:hover {
+    color: var(--fg);
+    background: rgba(255,255,255,.03);
+}
+
+.tab.active {
+    background: var(--grad);
+    color: #0A0F1C;
+}
+
+/* ───────────────── DEBTS ───────────────── */
+
+.debt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+}
+
+.debt-card {
+    background: var(--secondary);
+
+    border-radius: 16px;
+
+    padding: 1rem;
+
+    border: 1px solid transparent;
+}
+
+.debt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: .4rem;
+}
+
+.debt-top span {
+    color: var(--fg);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.debt-top strong {
+    color: var(--red);
+    font-size: .9rem;
+}
+
+.debt-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+}
+
+/* ───────────────── COMPARISON ───────────────── */
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 1rem;
+}
+
+.compare-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    padding: 1.5rem;
+}
+
+.compare-card.active {
+    border-color: rgba(54,211,153,.35);
+    background: rgba(54,211,153,.05);
+}
+
+.compare-card p {
+    font-size: .8rem;
+    color: var(--muted-fg);
+
+    margin-bottom: .5rem;
+}
+
+.compare-card.active p {
+    color: var(--primary);
+}
+
+.compare-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+
+    margin-bottom: .4rem;
+}
+
+.compare-card span {
+    color: var(--red);
+    font-size: .9rem;
+}
+
+@media (max-width: 768px) {
+
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ─────────────────────────────────────────────
+   AHORROS
+───────────────────────────────────────────── */
+
+.sim-grid.ahorros-grid .metric-card.success strong {
+    color: var(--primary);
+}
+
+.sim-grid.ahorros-grid .metric-card.gold strong {
+    color: var(--gold);
+}
+
+.sim-grid.ahorros-grid .chart-card canvas {
+    width: 100% !important;
+    height: 320px !important;
+}
+
+/* Glow suave del saldo final */
+.sim-grid.ahorros-grid .cuota-box h2 {
+    text-shadow: 0 0 18px rgba(54,211,153,.18);
+}
+
+/* Tarjetas métricas */
+.sim-grid.ahorros-grid .metric-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.sim-grid.ahorros-grid .metric-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at top right,
+        rgba(54,211,153,.08),
+        transparent 55%);
+
+    pointer-events: none;
+}
+
+/* Chart card más elegante */
+.sim-grid.ahorros-grid .chart-card {
+    background:
+        linear-gradient(
+        180deg,
+        rgba(255,255,255,.015),
+        rgba(255,255,255,0)
+        ),
+        var(--card);
+}
+
+/* Impact card ahorro */
+.sim-grid.ahorros-grid .impact-card {
+    border-color: rgba(54,211,153,.25);
+    background:
+        linear-gradient(
+        135deg,
+        rgba(54,211,153,.08),
+        rgba(54,211,153,.03)
+        );
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .sim-grid.ahorros-grid .chart-card canvas {
+        height: 260px !important;
+    }
+}
+
+/* ───────────────── PRESUPUESTO ───────────────── */
+
+.sim-grid.presupuesto-grid .metric-card.success strong {
+    color: var(--primary);
+}
+
+.sim-grid.presupuesto-grid .metric-card.gold strong {
+    color: var(--gold);
+}
+
+.sim-grid.presupuesto-grid .chart-card canvas {
+    width: 100% !important;
+    height: 360px !important;
+}
+
+.sim-grid.presupuesto-grid .chart-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.sim-grid.presupuesto-grid .chart-card canvas {
+    margin-top: 1rem;
+}
+
+/* ───────────────── PRESUPUESTO CHART ───────────────── */
+
+.presupuesto-grid .chart-card {
+    height: 520px;
+}
+
+.presupuesto-grid .chart-card canvas {
+    width: 100% !important;
+    height: 420px !important;
+}
