@@ -1,4 +1,4 @@
-# 💸 FinanzApp
+# FinanzApp
 
 ![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge\&logo=openjdk)
 ![Jakarta EE](https://img.shields.io/badge/Jakarta_EE-11-red?style=for-the-badge)
@@ -10,7 +10,7 @@
 
 ---
 
-# 📖 Descripción
+# Descripción
 
 **FinanzApp** es una plataforma web educativa enfocada en la salud financiera personal.
 
