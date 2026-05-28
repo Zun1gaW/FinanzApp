@@ -181,11 +181,12 @@ src/
  │   ├── java/
  │   │   └── com.finanzapp/
  │   │       ├── controller/
- │   │       ├── service/
- │   │       ├── repository/
- │   │       ├── dao/
  │   │       ├── dto/
- │   │       └── model/
+ │   │       ├── filter/
+ │   │       ├── model/
+ │   │       ├── repository/
+ │   │       ├── service/
+ │   │       └── util/
  │   │
  │   ├── resources/
  │   │   └── sql/
@@ -194,9 +195,13 @@ src/
  │   └── webapp/
  │       ├── css/
  │       ├── js/
- │       ├── assets/
  │       └── WEB-INF/
  │           └── views/
+ │   │           ├── auth/
+ │   │           ├── blog/
+ │   │           ├── dashboard/
+ │   │           ├── onboarding/
+ │   │           ├── simuladores/
 ```
 
 ---
